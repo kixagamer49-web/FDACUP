@@ -77,9 +77,9 @@ export default function Stats() {
               <div className="stat-meta">{stats.completedRaces ? `Rondas: ${stats.completedRounds.join(', ')}` : 'Sin resultados importados'}</div>
             </div>
             <div className="stat-card">
-              <span className="stat-label">Vuelta rápida por circuito</span>
+              <span className="stat-label">Mejor vuelta</span>
               <div className="stat-value small">{stats.bestLap ? stats.bestLap.time : '—'}</div>
-              <div className="stat-meta">{stats.bestLap ? `${stats.bestLap.circuit} · ${nameOf(stats.bestLap.driverId)}` : 'Sin datos'}</div>
+              <div className="stat-meta">{stats.bestLap ? `R${stats.bestLap.round} · ${nameOf(stats.bestLap.driverId)}` : 'Sin datos'}</div>
             </div>
             <div className="stat-card">
               <span className="stat-label">Velocidad máxima</span>
@@ -121,16 +121,6 @@ export default function Stats() {
 
           <div className="grid-2" style={{ marginBottom: 28 }}>
             <SimpleTable
-              title="Mejor vuelta por circuito"
-              columns={[
-                { key:'circuit', label:'Circuito' },
-                { key:'time', label:'Tiempo', cls:'center' },
-                { key:'driver', label:'Piloto' },
-                { key:'round', label:'Ronda', cls:'center', render:(r)=>`R${r.round}` },
-              ]}
-              rows={stats.bestLapByCircuit.map(r=>({ circuit:r.circuit, time:r.time, driver:nameOf(r.driverId), round:r.round }))}
-            />
-            <SimpleTable
               title="Mejor vuelta por carrera"
               columns={[
                 { key:'round', label:'Ronda', cls:'center', render:(r)=>`R${r.round}` },
@@ -139,9 +129,6 @@ export default function Stats() {
               ]}
               rows={stats.bestLapByRace.map(r=>({ round:r.round, time:r.time, driver:nameOf(r.driverId) }))}
             />
-          </div>
-
-          <div className="grid-2" style={{ marginBottom: 28 }}>
             <SimpleTable
               title="Velocidad máxima por carrera"
               columns={[
@@ -151,6 +138,9 @@ export default function Stats() {
               ]}
               rows={stats.topSpeedByRound.map(r=>({ round:r.round, speed:r.speed, driver:nameOf(r.driverId) }))}
             />
+          </div>
+
+          <div className="grid-2" style={{ marginBottom: 28 }}>
             <SimpleTable
               title="Más paradas en boxes (una carrera)"
               columns={[

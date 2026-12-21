@@ -165,7 +165,7 @@ function ConfigTab({ data, setData, refresh, notify }) {
           <div className="field full">
             <label>Sistema de puntos (por posición, separados por coma)</label>
             <input value={s.pointsSystemText??''} onChange={e=>setS({...s,pointsSystemText:e.target.value})} />
-            <div className="field-hint">Ejemplo F1: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1. Posición 1 = primer valor. Puedes cambiarlo cuando quieras.</div>
+            <div className="field-hint">Ejemplo: 25, 18, 15, 12, 10, 8, 6, 4, 2, 1</div>
           </div>
         </div>
         <div className="btn-row"><button className="btn btn-primary" onClick={save}>Guardar configuración</button></div>
@@ -511,7 +511,7 @@ function ResultsTab({ data, setData, refresh, notify }) {
         <button className="btn btn-sm" onClick={add}>+ Añadir fila</button>
       </div>
       <div className="card-pad stack">
-        <div className="notice warn">Corrige aquí cualquier error del CSV. Al guardar, cambian clasificación, constructores y estadísticas. Para que afecte a la copa, asegúrate de que las llaves tengan asignada esta carrera y no tengan un ganador forzado manualmente.</div>
+        <div className="notice warn">Al guardar se recalculan clasificación, constructores y estadísticas.</div>
         <div className="field" style={{maxWidth:220}}>
           <label>Ronda</label>
           <select value={round} onChange={e=>setRound(Number(e.target.value))}>
@@ -846,7 +846,7 @@ function CupTab({ data, setData, refresh, notify }) {
           </div>
         </div>
         <div className="card-pad">
-          <div className="notice warn">Cada llave se decide por la <strong>mejor posición</strong> en la <strong>carrera asignada</strong>. Puedes cambiar la carrera asignada, los pilotos o forzar el ganador manualmente. "Auto-resolver" rellena ganadores según resultados importados.</div>
+
         </div>
         <div className="table-wrap">
           <table className="data-table" style={{minWidth:1100}}>

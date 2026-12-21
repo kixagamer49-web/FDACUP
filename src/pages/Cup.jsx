@@ -61,7 +61,7 @@ export default function Cup() {
         <div className="container">
           <span className="eyebrow">Formato eliminación doble</span>
           <h2 className="page-title">Copa Ferrari</h2>
-          <p className="page-sub">32 pilotos · Winners + Losers bracket. Cada llave se resuelve por la mejor posición en la carrera asignada. Todo configurable desde admin.</p>
+          <p className="page-sub">32 pilotos.</p>
         </div>
       </div>
       <section className="section">
@@ -105,9 +105,7 @@ export default function Cup() {
             </div>
           </div>
 
-          <div className="notice warn" style={{marginTop:20}}>
-            <strong>Cómo funciona:</strong> en cada llave avanza el piloto con mejor posición en la carrera asignada. Si falta un resultado, la llave queda pendiente. Puedes asignar carreras, seeds y ganadores manualmente desde <strong>Admin → Copa</strong>.
-          </div>
+
         </div>
       </section>
     </>

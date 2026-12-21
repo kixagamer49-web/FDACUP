@@ -35,7 +35,7 @@ export default function Home() {
               <span><strong>{settings.totalRaces}</strong> carreras</span>
               <span><strong>32</strong> pilotos</span>
               <span><strong>8</strong> equipos</span>
-              <span><strong>Copa</strong> + Losers Bracket</span>
+              <span><strong>Copa</strong></span>
             </div>
           </div>
           <div className="hero-stat-panel">
